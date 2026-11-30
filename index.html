@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good good study, day day up!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  color-scheme: light;
+  --head: #172437; --head-ink: #dce3ee; --head-muted: #93a1b7;
+  --page: #f1f3f6; --surface: #ffffff; --ink: #1a2333; --muted: #586377; --rule: #dce1e8;
+  --font: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --zh: 'KaiTi', 'STKaiti', 'Kaiti SC', 'Noto Serif SC', 'SimSun', serif;
+}
+body { font-family: var(--font); background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.5; min-height: 100vh; }
+
+/* ---------- header ---------- */
+header { background: var(--head); color: var(--head-ink); padding: 2.6rem 1.5rem 4.2rem; text-align: center; position: relative; overflow: hidden; }
+header::before, header::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.04); }
+header::before { width: 340px; height: 340px; left: -120px; top: -170px; }
+header::after { width: 260px; height: 260px; right: -90px; bottom: -150px; }
+.stars { font-size: 1.1rem; letter-spacing: .6rem; color: #ffc24a; margin-bottom: .5rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; font-weight: 600; color: #fff; text-wrap: balance; }
+.sub { margin-top: .6rem; color: var(--head-muted); font-size: 1.05rem; }
+
+/* ---------- cards ---------- */
+main { max-width: 1120px; margin: -2.6rem auto 0; padding: 0 1.5rem 3.5rem; position: relative; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.card { grid-column: span 2; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
+  text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(23,36,55,.08); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  animation: rise .5s ease both; animation-delay: calc(var(--i) * 70ms); }
+.card:nth-child(4) { grid-column: 2 / span 2; }
+.card:hover { transform: translateY(-4px); border-color: var(--g); box-shadow: 0 10px 24px rgba(23,36,55,.14); }
+.card:focus-visible { outline: 3px solid var(--g); outline-offset: 3px; }
+.pic { aspect-ratio: 16 / 9; background: var(--g-50); border-bottom: 4px solid var(--g); }
+.pic svg { display: block; width: 100%; height: 100%; }
+.card:hover .pic svg .float { animation: bob 1.4s ease-in-out infinite; }
+.b { padding: 1rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.name { display: flex; align-items: baseline; gap: .6rem; }
+.name h2 { font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--g-700); }
+.name .zh { font-family: var(--zh); font-size: 1.2rem; color: var(--muted); }
+.b p { font-size: .95rem; color: var(--muted); }
+.go { margin-top: auto; padding-top: .5rem; display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .95rem; color: var(--g-700); }
+.go i { font-style: normal; transition: transform .18s ease; }
+.card:hover .go i { transform: translateX(4px); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .card, .card:hover .pic svg .float { animation: none; } .card { transition: none; } }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card, .card:nth-child(4) { grid-column: auto; }
+  .card:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+}
+@media (max-width: 560px) {
+  header { padding: 2rem 1rem 3.6rem; }
+  main { padding: 0 1rem 2.5rem; }
+  .grid { grid-template-columns: 1fr; }
+  .card:nth-child(5) { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stars" aria-hidden="true">★ ★ ★</div>
+  <h1>Good good study, day day up!</h1>
+  <p class="sub">Pick a subject and start learning.</p>
+</header>
+
+<main>
+  <nav class="grid" aria-label="Subjects">
+
+    <!-- ===== Science ===== -->
+    <a class="card" href="https://helen576.github.io/science/" style="--i:0; --g:#0e7c86; --g-50:#e2f3f3; --g-700:#0a5a61">
+      <div class="pic">
+        <svg viewBox="0 0 320 180" role="img" aria-label="A microscope next to a cell with its nucleus and mitochondria">
+          <!-- microscope -->
+          <rect x="34" y="146" width="82" height="13" rx="4" fill="#0a5a61"/>
+          <path d="M100,148 C104,110 104,82 78,64" fill="none" stroke="#0a5a61" stroke-width="13" stroke-linecap="round"/>
+          <rect x="44" y="112" width="62" height="8" rx="3" fill="#0a5a61"/>
+          <rect x="58" y="108" width="30" height="5" rx="1.5" fill="#bfe3e6"/>
+          <circle cx="74" cy="128" r="6" fill="#ffc24a"/>
+          <path d="M58,36 L80,96" stroke="#0e7c86" stroke-width="19"/>
+          <path d="M53,24 L57,36" stroke="#0a5a61" stroke-width="13" stroke-linecap="round"/>
+          <path d="M80,96 L83,105" stroke="#0a5a61" stroke-width="9"/>
+          <circle cx="101" cy="100" r="7" fill="#ffffff" stroke="#0a5a61" stroke-width="3"/>
+          <!-- cell -->
+          <g class="float">
+            <ellipse cx="218" cy="90" rx="74" ry="60" fill="#e3f0ee" stroke="#8fb8b3" stroke-width="4"/>
+            <circle cx="204" cy="84" r="22" fill="#c9def2" stroke="#4f7fa8" stroke-width="3"/>
+            <circle cx="210" cy="78" r="7" fill="#4f7fa8"/>
+            <g transform="rotate(-20 255 60)"><ellipse cx="255" cy="60" rx="18" ry="9" fill="#f8dccf" stroke="#b5553a" stroke-width="2.5"/><path d="M242,60 q4,-6 8,0 t8,0 t8,0" fill="none" stroke="#b5553a" stroke-width="1.8"/></g>
+            <g transform="rotate(25 248 120)"><ellipse cx="248" cy="120" rx="16" ry="8" fill="#f8dccf" stroke="#b5553a" stroke-width="2.5"/><path d="M237,120 q3.5,-5 7,0 t7,0 t7,0" fill="none" stroke="#b5553a" stroke-width="1.8"/></g>
+            <g transform="rotate(10 172 122)"><ellipse cx="172" cy="122" rx="14" ry="7" fill="#f8dccf" stroke="#b5553a" stroke-width="2.5"/></g>
+            <g fill="#12909a"><circle cx="176" cy="56" r="3"/><circle cx="234" cy="98" r="3"/><circle cx="268" cy="92" r="3"/><circle cx="200" cy="124" r="3"/><circle cx="226" cy="42" r="3"/></g>
+          </g>
+          <g fill="#ffffff" stroke="#8fb8b3" stroke-width="2"><circle cx="128" cy="40" r="6"/><circle cx="142" cy="24" r="4"/><circle cx="300" cy="150" r="5"/></g>
+        </svg>
+      </div>
+      <div class="b">
+        <div class="name"><h2>Science</h2><span class="zh" lang="zh">科学</span></div>
+        <p>Watch animations and play games about how your body works — breathing, digestion, your heart and blood, and your cells.</p>
+        <span class="go">Open Science <i>→</i></span>
+      </div>
+    </a>
+
+    <!-- ===== Chinese ===== -->
+    <a class="card" href="https://helen576.github.io/chinese/" style="--i:1; --g:#c0392b; --g-50:#fbe9e5; --g-700:#8e2a1f">
+      <div class="pic">
+        <svg viewBox="0 0 320 180" role="img" aria-label="The character 学 (study) in a writing practice grid, with a brush and a red seal">
+          <!-- practice grid -->
+          <rect x="104" y="34" width="128" height="128" rx="4" fill="#fffaf2" stroke="#c0392b" stroke-width="3.5"/>
+          <g stroke="#e8a99f" stroke-width="1.6" stroke-dasharray="6 5">
+            <path d="M168,34 V162 M104,98 H232 M104,34 L232,162 M232,34 L104,162"/>
+          </g>
+          <text x="168" y="133" text-anchor="middle" font-family="KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif SC', SimSun, serif" font-size="100" fill="#2b1a12">学</text>
+          <text x="168" y="25" text-anchor="middle" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#8e2a1f">xué</text>
+          <!-- seal -->
+          <g transform="rotate(-8 56 108)">
+            <rect x="30" y="82" width="52" height="52" rx="6" fill="#c0392b"/>
+            <rect x="35" y="87" width="42" height="42" rx="3" fill="none" stroke="#fbe9e5" stroke-width="2"/>
+            <text x="56" y="105" text-anchor="middle" font-family="KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif SC', SimSun, serif" font-size="17" fill="#fffaf2">中</text>
+            <text x="56" y="124" text-anchor="middle" font-family="KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif SC', SimSun, serif" font-size="17" fill="#fffaf2">文</text>
+          </g>
+          <!-- brush -->
+          <g class="float">
+            <path d="M262,28 L284,112" stroke="#8a5a2a" stroke-width="9" stroke-linecap="round"/>
+            <path d="M262,28 L264,35" stroke="#5a3a1a" stroke-width="10" stroke-linecap="round"/>
+            <path d="M279,110 L290,108 L296,140 Q294,150 289,152 Q284,146 279,110Z" fill="#1f1a18"/>
+            <path d="M261,22 q-6,-10 2,-14" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+          </g>
+          <ellipse cx="284" cy="160" rx="22" ry="6" fill="#1f1a18" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="b">
+        <div class="name"><h2>Chinese</h2><span class="zh" lang="zh">中文</span></div>
+        <p>Learn HSK words, 10 at a time. Each lesson has 7 activities and is worth 50 points.</p>
+        <span class="go">Open Chinese <i>→</i></span>
+      </div>
+    </a>
+
+    <!-- ===== Stories ===== -->
+    <a class="card" href="https://helen576.github.io/story/" style="--i:2; --g:#7b4fc9; --g-50:#efe8fa; --g-700:#5a3796">
+      <div class="pic">
+        <svg viewBox="0 0 320 180" role="img" aria-label="An open picture book with piano keys and music notes floating out">
+          <!-- cover -->
+          <path d="M160,60 Q112,46 54,52 L54,162 Q112,156 160,168 Q208,156 266,162 L266,52 Q208,46 160,60Z" fill="#7b4fc9"/>
+          <!-- pages -->
+          <path d="M160,56 Q114,42 62,46 L62,154 Q114,150 160,162Z" fill="#ffffff" stroke="#c9b6ec" stroke-width="2"/>
+          <path d="M160,56 Q206,42 258,46 L258,154 Q206,150 160,162Z" fill="#fdfbff" stroke="#c9b6ec" stroke-width="2"/>
+          <path d="M160,56 V162" stroke="#a88ce0" stroke-width="2.5"/>
+          <!-- left page: a little scene -->
+          <circle cx="124" cy="72" r="10" fill="#ffd36b" opacity=".9"/>
+          <path d="M70,118 Q94,96 118,112 Q136,100 154,110 L154,124 Q112,118 70,124Z" fill="#b9dca6" opacity=".9"/>
+          <g transform="translate(78,126)">
+            <rect width="70" height="20" rx="2" fill="#ffffff" stroke="#5a3796" stroke-width="2"/>
+            <g stroke="#5a3796" stroke-width="1.2"><path d="M10,0 V20 M20,0 V20 M30,0 V20 M40,0 V20 M50,0 V20 M60,0 V20"/></g>
+            <g fill="#2a1f3d"><rect x="7" width="6" height="12"/><rect x="17" width="6" height="12"/><rect x="37" width="6" height="12"/><rect x="47" width="6" height="12"/><rect x="57" width="6" height="12"/></g>
+          </g>
+          <!-- right page: text lines + heart -->
+          <g fill="#d9cdef"><rect x="176" y="70" width="66" height="5" rx="2.5"/><rect x="176" y="84" width="58" height="5" rx="2.5"/><rect x="176" y="98" width="66" height="5" rx="2.5"/><rect x="176" y="112" width="44" height="5" rx="2.5"/></g>
+          <path d="M228,136 c-6,-8 -18,-2 -10,8 l10,9 l10,-9 c8,-10 -4,-16 -10,-8z" fill="#e8708a"/>
+          <!-- music notes -->
+          <g class="float" fill="#5a3796">
+            <g transform="translate(104,10)"><ellipse cx="0" cy="24" rx="7" ry="5" transform="rotate(-20 0 24)"/><rect x="5" y="0" width="2.6" height="24"/><path d="M7.6,0 q10,4 8,14 q-2,-6 -8,-7z"/></g>
+            <g transform="translate(196,6)"><ellipse cx="0" cy="26" rx="7" ry="5" transform="rotate(-20 0 26)"/><ellipse cx="22" cy="22" rx="7" ry="5" transform="rotate(-20 22 22)"/><rect x="5" y="2" width="2.6" height="24"/><rect x="27" y="-2" width="2.6" height="24"/><path d="M5,2 L29.6,-2 L29.6,4 L5,8Z"/></g>
+          </g>
+          <g fill="#ffc24a"><path d="M40,40 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3z"/><path d="M286,30 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2z"/><path d="M292,120 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2z"/></g>
+        </svg>
+      </div>
+      <div class="b">
+        <div class="name"><h2>Stories</h2><span class="zh" lang="zh">故事</span></div>
+        <p>Picture-book stories about being brave and kind. Start with “The Line Down the Middle.”</p>
+        <span class="go">Open Stories <i>→</i></span>
+      </div>
+    </a>
+
+    <!-- ===== Math ===== -->
+    <a class="card" href="https://helen576.github.io/math/" style="--i:3; --g:#2b6fc9; --g-50:#e4eefb; --g-700:#1f4f91">
+      <div class="pic">
+        <svg viewBox="0 0 320 180" role="img" aria-label="A graph with a parabola, an equation and a set square">
+          <!-- graph paper -->
+          <rect x="28" y="20" width="152" height="142" rx="6" fill="#ffffff" stroke="#a9c4ea" stroke-width="2"/>
+          <g stroke="#e1eaf7" stroke-width="1.2">
+            <path d="M43,20 V162 M58,20 V162 M73,20 V162 M88,20 V162 M118,20 V162 M133,20 V162 M148,20 V162 M163,20 V162"/>
+            <path d="M28,35 H180 M28,50 H180 M28,65 H180 M28,80 H180 M28,95 H180 M28,110 H180 M28,125 H180 M28,147 H180"/>
+          </g>
+          <path d="M103,24 V158 M32,138 H176" stroke="#1f4f91" stroke-width="2.2"/>
+          <path d="M103,20 l-4,7 h8z M180,138 l-7,-4 v8z" fill="#1f4f91"/>
+          <path d="M48,36 Q103,224 158,36" fill="none" stroke="#2b6fc9" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="103" cy="130" r="5" fill="#ffc24a" stroke="#1f4f91" stroke-width="2"/>
+          <!-- equation -->
+          <g class="float">
+            <rect x="190" y="20" width="120" height="42" rx="8" fill="#ffffff" stroke="#a9c4ea" stroke-width="2"/>
+            <text x="250" y="48" text-anchor="middle" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#1f4f91">x² + 2x = 8</text>
+          </g>
+          <!-- set square -->
+          <path d="M204,156 L294,156 L204,82Z" fill="#ffd36b" opacity=".9" stroke="#b98a1c" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M218,144 L258,144 L218,111Z" fill="#e4eefb" stroke="#b98a1c" stroke-width="2" stroke-linejoin="round"/>
+          <g stroke="#b98a1c" stroke-width="1.6"><path d="M204,96 h6 M204,110 h4 M204,124 h6 M204,138 h4"/></g>
+          <g font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-weight="600" fill="#2b6fc9" font-size="20">
+            <text x="268" y="96">÷</text><text x="298" y="132">+</text><text x="294" y="92" font-size="17">π</text>
+          </g>
+        </svg>
+      </div>
+      <div class="b">
+        <div class="name"><h2>Math</h2><span class="zh" lang="zh">数学</span></div>
+        <p>Lessons and practice to build your math skills, step by step.</p>
+        <span class="go">Open Math <i>→</i></span>
+      </div>
+    </a>
+
+    <!-- ===== History ===== -->
+    <a class="card" href="https://helen576.github.io/history/" style="--i:4; --g:#a8562f; --g-50:#f8ece3; --g-700:#7a3d20">
+      <div class="pic">
+        <svg viewBox="0 0 320 180" role="img" aria-label="Pyramids and a Greek temple above a timeline">
+          <circle cx="164" cy="44" r="18" fill="#ffd36b"/>
+          <g fill="#ffffff" opacity=".9"><ellipse cx="78" cy="34" rx="22" ry="7"/><ellipse cx="96" cy="28" rx="14" ry="7"/><ellipse cx="250" cy="26" rx="18" ry="6"/></g>
+          <rect x="0" y="140" width="320" height="40" fill="#ecd3a8"/>
+          <!-- pyramids -->
+          <path d="M138,140 L170,96 L204,140Z" fill="#d6aa62"/><path d="M170,96 L204,140 L178,140Z" fill="#b8874a"/>
+          <path d="M30,140 L90,58 L150,140Z" fill="#e6c27a"/><path d="M90,58 L150,140 L104,140Z" fill="#c4964f"/>
+          <g stroke="#b8874a" stroke-width="1.2" opacity=".6"><path d="M48,116 H128 M64,94 H116 M78,76 H104"/></g>
+          <!-- temple -->
+          <g class="float">
+            <path d="M212,70 L259,48 L306,70Z" fill="#f4efe4" stroke="#a8562f" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="212" y="70" width="94" height="9" fill="#f4efe4" stroke="#a8562f" stroke-width="2.5"/>
+            <g fill="#ffffff" stroke="#a8562f" stroke-width="2"><rect x="218" y="79" width="11" height="53"/><rect x="240" y="79" width="11" height="53"/><rect x="262" y="79" width="11" height="53"/><rect x="284" y="79" width="11" height="53"/></g>
+            <rect x="209" y="132" width="100" height="6" fill="#f4efe4" stroke="#a8562f" stroke-width="2"/>
+          </g>
+          <!-- timeline -->
+          <path d="M20,162 H300" stroke="#7a3d20" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300,162 l-9,-6 v12z" fill="#7a3d20"/>
+          <g stroke="#ffffff" stroke-width="2.5">
+            <circle cx="40" cy="162" r="6" fill="#7a2e12"/><circle cx="72" cy="162" r="6" fill="#94431a"/><circle cx="104" cy="162" r="6" fill="#a86a12"/>
+            <circle cx="136" cy="162" r="6" fill="#2c5b3b"/><circle cx="168" cy="162" r="9" fill="#ffc24a"/><circle cx="200" cy="162" r="6" fill="#1d6266"/>
+            <circle cx="232" cy="162" r="6" fill="#1f4c78"/><circle cx="264" cy="162" r="6" fill="#2e3a52"/>
+          </g>
+        </svg>
+      </div>
+      <div class="b">
+        <div class="name"><h2>History</h2><span class="zh" lang="zh">历史</span></div>
+        <p>Travel from the first humans to today on a picture timeline, with stories and games in every era.</p>
+        <span class="go">Open History <i>→</i></span>
+      </div>
+    </a>
+
+  </nav>
+</main>
+
+</body>
+</html>
