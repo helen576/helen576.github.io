@@ -33,7 +33,6 @@ main { max-width: 1120px; margin: -2.6rem auto 0; padding: 0 1.5rem 3.5rem; posi
 .card { grid-column: span 2; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
   text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(23,36,55,.08); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   animation: rise .5s ease both; animation-delay: calc(var(--i) * 70ms); }
-.card:nth-child(4) { grid-column: 2 / span 2; }
 .card:hover { transform: translateY(-4px); border-color: var(--g); box-shadow: 0 10px 24px rgba(23,36,55,.14); }
 .card:focus-visible { outline: 3px solid var(--g); outline-offset: 3px; }
 .pic { aspect-ratio: 16 / 9; background: var(--g-50); border-bottom: 4px solid var(--g); }
@@ -54,14 +53,12 @@ main { max-width: 1120px; margin: -2.6rem auto 0; padding: 0 1.5rem 3.5rem; posi
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .card, .card:nth-child(4) { grid-column: auto; }
-  .card:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+  .card { grid-column: auto; }
 }
 @media (max-width: 560px) {
   header { padding: 2rem 1rem 3.6rem; }
   main { padding: 0 1rem 2.5rem; }
   .grid { grid-template-columns: 1fr; }
-  .card:nth-child(5) { width: 100%; }
 }
 </style>
 </head>
@@ -251,8 +248,44 @@ main { max-width: 1120px; margin: -2.6rem auto 0; padding: 0 1.5rem 3.5rem; posi
       </div>
     </a>
 
+    <!-- ===== ELA ===== -->
+    <a class="card" href="https://helen576.github.io/ela/word-game.html" data-local="ELA/word-game.html" style="--i:5; --g:#2e7d4f; --g-50:#e4f3e9; --g-700:#1f5c38">
+      <div class="pic">
+        <svg viewBox="0 0 320 180" role="img" aria-label="Letter tiles spelling WORDS on a tile rack, with an Aa speech bubble and a pencil">
+          <g transform="translate(0,9)">
+          <!-- speech bubble -->
+          <path d="M44,18 h84 a12,12 0 0 1 12,12 v26 a12,12 0 0 1 -12,12 h-56 l-14,14 v-14 h-14 a12,12 0 0 1 -12,-12 v-26 a12,12 0 0 1 12,-12 z" fill="#ffffff" stroke="#2e7d4f" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="86" y="54" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#1f5c38">Aa</text>
+          <!-- pencil -->
+          <g transform="rotate(-18 246 42)">
+            <rect x="186" y="35" width="10" height="14" rx="2" fill="#f28b82" stroke="#b98a1c" stroke-width="2"/>
+            <rect x="196" y="35" width="84" height="14" fill="#ffd36b" stroke="#b98a1c" stroke-width="2"/>
+            <path d="M280,35 L280,49 L298,42 Z" fill="#f4dcb4" stroke="#b98a1c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M291,39.3 L291,44.7 L298,42 Z" fill="#1f2a4d"/>
+          </g>
+          <path d="M226,74 q18,-10 34,0 t34,0" fill="none" stroke="#2e7d4f" stroke-width="3" stroke-linecap="round"/>
+          <!-- tile rack -->
+          <path d="M34,120 H286 L278,146 H42 Z" fill="#b48e47"/>
+          <rect x="34" y="114" width="252" height="10" rx="3" fill="#cfa862"/>
+          <g class="float" font-family="Georgia, 'Times New Roman', serif" font-weight="700"><g transform="rotate(-4 71 96)"><rect x="52" y="76" width="38" height="40" rx="6" fill="#fbecc6" stroke="#b48e47" stroke-width="2"/><text x="71" y="104" text-anchor="middle" font-size="24" fill="#1f2a4d">W</text><text x="83" y="111" text-anchor="middle" font-size="8" fill="#1f2a4d">4</text></g><g transform="rotate(2 115 92)"><rect x="96" y="72" width="38" height="40" rx="6" fill="#fbecc6" stroke="#b48e47" stroke-width="2"/><text x="115" y="100" text-anchor="middle" font-size="24" fill="#1f2a4d">O</text><text x="127" y="107" text-anchor="middle" font-size="8" fill="#1f2a4d">1</text></g><g transform="rotate(-2 159 96)"><rect x="140" y="76" width="38" height="40" rx="6" fill="#fbecc6" stroke="#b48e47" stroke-width="2"/><text x="159" y="104" text-anchor="middle" font-size="24" fill="#1f2a4d">R</text><text x="171" y="111" text-anchor="middle" font-size="8" fill="#1f2a4d">1</text></g><g transform="rotate(3 203 92)"><rect x="184" y="72" width="38" height="40" rx="6" fill="#fbecc6" stroke="#b48e47" stroke-width="2"/><text x="203" y="100" text-anchor="middle" font-size="24" fill="#1f2a4d">D</text><text x="215" y="107" text-anchor="middle" font-size="8" fill="#1f2a4d">2</text></g><g transform="rotate(-3 247 96)"><rect x="228" y="76" width="38" height="40" rx="6" fill="#fbecc6" stroke="#b48e47" stroke-width="2"/><text x="247" y="104" text-anchor="middle" font-size="24" fill="#1f2a4d">S</text><text x="259" y="111" text-anchor="middle" font-size="8" fill="#1f2a4d">1</text></g></g>
+          <g fill="#ffc24a"><path d="M160,20 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3z"/><path d="M300,96 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z"/><path d="M20,92 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="b">
+        <div class="name"><h2>ELA</h2><span class="zh" lang="zh">英语</span></div>
+        <p>Meet your vocabulary words, then match, fill in and spell them to earn stars.</p>
+        <span class="go">Open ELA <i>→</i></span>
+      </div>
+    </a>
+
   </nav>
 </main>
+
+<script>
+/* ELA isn't online yet: opened from this computer, its card opens the local file */
+if (location.protocol === "file:") document.querySelectorAll("a[data-local]").forEach(a => a.href = a.dataset.local);
+</script>
 
 </body>
 </html>
